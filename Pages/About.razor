@@ -1,0 +1,48 @@
+@page "/about"
+@inject PortfolioDataService Data
+<PageTitle>About | Taj Muhammad</PageTitle>
+
+<section class="about-page-hero">
+    <div class="container">
+        <div class="about-hero-grid">
+            <div>
+                <p class="section-eyebrow">About</p>
+
+                <h1>About Taj Muhammad</h1>
+
+                <p class="about-hero-text">
+                    .NET Developer focused on building enterprise web applications,
+                    HRMS platforms, REST APIs, SQL Server solutions, and maintainable
+                    business software using the Microsoft technology stack.
+                </p>
+
+                <div class="about-hero-actions">
+                    <a class="btn btn-primary-glow" href="/resume">
+                        View Resume
+                    </a>
+
+                    <a class="btn btn-secondary" href="/projects">
+                        View Projects
+                    </a>
+
+                    <a class="btn btn-secondary" href="mailto:mktajmuhammad@gmail.com">
+                        Contact Me
+                    </a>
+                </div>
+            </div>
+
+            <div class="about-quick-card">
+                <span class="quick-card-label">Professional Focus</span>
+                <h3>Enterprise .NET Development</h3>
+                <p>
+                    3+ years of experience working on HRMS systems, government-level
+                    HRMIS workflows, SQL reports, stored procedures, legacy applications,
+                    and Azure DevOps-based delivery.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<AboutSection />
+<ExperienceSection Experiences="Data.Experiences" />

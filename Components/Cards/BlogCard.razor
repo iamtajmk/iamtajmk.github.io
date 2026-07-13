@@ -1,0 +1,13 @@
+<article class="blog-card reveal-on-scroll">
+    <span>@Post.Category</span>
+    <h3>@Post.Title</h3>
+    <p>@Post.Summary</p>
+    <div class="blog-meta">
+        <small>@Post.ReadTime</small>
+        <a class="link-arrow @(Post.Url == "#" ? "disabled" : string.Empty)" href="@Post.Url">Read article</a>
+    </div>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public BlogPost Post { get; set; } = default!;
+}

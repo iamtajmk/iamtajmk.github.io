@@ -1,0 +1,74 @@
+@inject PortfolioDataService Data
+
+<section id="home" class="hero-section section-pad-lg">
+    <div class="hero-bg" aria-hidden="true">
+        <svg class="orb orb-one" viewBox="0 0 240 240"><circle cx="120" cy="120" r="120" /></svg>
+        <svg class="orb orb-two" viewBox="0 0 260 260"><circle cx="130" cy="130" r="130" /></svg>
+        <div class="particle-field">
+            @for (var i = 0; i < 22; i++)
+            {
+                <span style="@($"--i:{i}")"></span>
+            }
+        </div>
+    </div>
+
+    <div class="container hero-grid">
+        <div class="hero-content reveal-on-load">
+            <p class="hero-kicker">Software Engineer (.NET) · Enterprise Web Applications</p>
+            <h1>
+                Building reliable <span>.NET</span> systems for business workflows.
+            </h1>
+            <p class="hero-subtitle">
+                I'm @Data.Name, a @Data.Role focused on ASP.NET Core, ASP.NET MVC, Blazor, REST APIs, SQL Server, and Azure DevOps for enterprise HRMS and business applications.
+            </p>
+
+            <div class="animated-role" aria-label="Professional focus">
+                <span>ASP.NET Core Developer</span>
+                <span>Blazor Developer</span>
+                <span>REST API Developer</span>
+                <span>SQL Server Developer</span>
+            </div>
+
+            <div class="hero-actions">
+                <a class="btn btn-primary-glow" href="@Data.ResumePath" download>Download Resume</a>
+                <a class="btn btn-outline-glass" href="projects">View Projects</a>
+                <a class="btn btn-outline-glass" href="contact">Contact</a>
+            </div>
+
+            <SocialLinks Links="SocialLinks.Where(x => x.IsPrimary).ToList()" />
+        </div>
+
+        <aside class="hero-panel reveal-on-load delay-1" aria-label="Professional summary card">
+            <div class="profile-card">
+                <div class="profile-image-ring">
+                    <img src="images/profile/taj_profile.png" alt="Taj Muhammad profile placeholder" />
+                </div>
+                <div>
+                    <span class="availability-dot"></span>
+                    <small>Open to .NET roles, remote work, and freelance opportunities</small>
+                </div>
+                <h2>@Data.Name</h2>
+                <p>@Data.Role · @Data.Location</p>
+
+                <div class="profile-stats">
+                    @foreach (var stat in Data.SnapshotStats)
+                    {
+                        <div>
+                            <strong>@stat.Value</strong>
+                            <span>@stat.Label</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <a href="#about" class="scroll-indicator" aria-label="Scroll to about section">
+        <span></span>
+        Scroll
+    </a>
+</section>
+
+@code {
+    [Parameter] public IReadOnlyList<SocialLink> SocialLinks { get; set; } = Array.Empty<SocialLink>();
+}

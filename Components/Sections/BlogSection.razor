@@ -1,0 +1,16 @@
+<section id="blog" class="section-pad section-muted">
+    <div class="container">
+        <SectionHeader Eyebrow="Blog" Title="Static technical writing placeholder." Description="Prepare future posts about .NET, SQL optimization, Blazor components, and enterprise application development." />
+
+        <div class="blog-grid">
+            @foreach (var post in Posts)
+            {
+                <BlogCard Post="post" />
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter] public IReadOnlyList<BlogPost> Posts { get; set; } = Array.Empty<BlogPost>();
+}

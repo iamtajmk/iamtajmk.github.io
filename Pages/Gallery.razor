@@ -1,0 +1,14 @@
+@page "/gallery"
+@inject PortfolioDataService Data
+
+<PageTitle>Gallery | Taj Muhammad</PageTitle>
+
+<div class="page-hero compact">
+    <div class="container">
+        <p class="section-eyebrow">Gallery</p>
+        <h1>Gallery</h1>
+        <p>Portfolio visuals, architecture placeholders, and public presentation assets.</p>
+    </div>
+</div>
+
+<GallerySection GalleryItems="Data.GalleryItems" />

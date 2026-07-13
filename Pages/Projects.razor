@@ -1,0 +1,14 @@
+@page "/projects"
+@inject PortfolioDataService Data
+
+<PageTitle>Projects | Taj Muhammad</PageTitle>
+
+<div class="page-hero compact">
+    <div class="container">
+        <p class="section-eyebrow">Projects</p>
+        <h1>Featured Projects</h1>
+        <p>Professional case studies from company projects. Source code and private links are intentionally not shared.</p>
+    </div>
+</div>
+
+<ProjectsSection Projects="Data.Projects" />

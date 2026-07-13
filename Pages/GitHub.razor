@@ -1,0 +1,14 @@
+@page "/github"
+@inject PortfolioDataService Data
+
+<PageTitle>GitHub Stats | Taj Muhammad</PageTitle>
+
+<div class="page-hero compact">
+    <div class="container">
+        <p class="section-eyebrow">GitHub</p>
+        <h1>GitHub Stats</h1>
+        <p>Public activity cards generated from GitHub profile services.</p>
+    </div>
+</div>
+
+<GitHubStatsSection UserName="@Data.GitHubUserName" />

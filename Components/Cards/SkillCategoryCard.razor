@@ -1,0 +1,28 @@
+<article class="skill-card reveal-on-scroll">
+    <div class="card-topline">
+        <span class="card-icon">@Category.Icon</span>
+        <div>
+            <h3>@Category.Title</h3>
+            <p>@Category.Description</p>
+        </div>
+    </div>
+
+    <div class="skill-list">
+        @foreach (var skill in Category.Skills)
+        {
+            <div class="skill-row">
+                <div class="skill-label">
+                    <span>@skill.Name</span>
+                    <strong>@skill.Level%</strong>
+                </div>
+                <div class="progress skill-progress" role="progressbar" aria-label="@skill.Name" aria-valuenow="@skill.Level" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar accent-@skill.Accent" style="width:@skill.Level%"></div>
+                </div>
+            </div>
+        }
+    </div>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public SkillCategory Category { get; set; } = default!;
+}

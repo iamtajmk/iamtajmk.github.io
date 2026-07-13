@@ -1,0 +1,20 @@
+@inject PortfolioDataService Data
+
+<section id="resume" class="section-pad section-muted">
+    <div class="container">
+        <div class="resume-panel glass-panel reveal-on-scroll">
+            <div>
+                <p class="section-eyebrow">Resume</p>
+                <h2>Download my resume or connect directly.</h2>
+                <p>
+                    The resume file is placed in <code>wwwroot/resume</code>. Replace the placeholder PDF with your final resume using the same file name, or update the path in <code>PortfolioDataService</code>.
+                </p>
+            </div>
+            <div class="resume-actions">
+                <a class="btn btn-primary-glow" href="@Data.ResumePath" download>Download Resume</a>
+                <a class="btn btn-outline-glass" href="mailto:@Data.Email">Email Me</a>
+                <a class="btn btn-outline-glass" href="https://wa.me/@Data.PhoneWhatsApp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+        </div>
+    </div>
+</section>

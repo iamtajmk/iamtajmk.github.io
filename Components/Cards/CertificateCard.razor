@@ -1,0 +1,13 @@
+<article class="certificate-card reveal-on-scroll">
+    <img src="@Certificate.ImagePath" alt="@Certificate.Title certificate placeholder" loading="lazy" />
+    <div>
+        <span class="status-pill">@Certificate.Status</span>
+        <h3>@Certificate.Title</h3>
+        <p>@Certificate.Issuer</p>
+        <a class="link-arrow @(Certificate.Url == "#" ? "disabled" : string.Empty)" href="@Certificate.Url" target="_blank" rel="noopener noreferrer">View credential</a>
+    </div>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public CertificateItem Certificate { get; set; } = default!;
+}

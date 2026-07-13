@@ -1,0 +1,38 @@
+@inject PortfolioDataService Data
+
+@page "/resume"
+
+@inject PortfolioDataService Data
+
+<PageTitle>Resume | Taj Muhammad</PageTitle>
+
+<section class="resume-page-hero">
+    <div class="container">
+        <div class="resume-hero-content">
+            <p class="section-eyebrow">Resume</p>
+
+            <h1>Resume</h1>
+
+            <p class="resume-hero-text">
+                Download my latest resume or connect directly for .NET development,
+                enterprise web application, and backend engineering opportunities.
+            </p>
+
+            <div class="resume-hero-actions">
+                <a class="btn btn-primary-glow" href="@Data.ResumePath" download>
+                    Download Resume PDF
+                </a>
+
+                <a class="btn btn-secondary" href="mailto:mktajmuhammad@gmail.com">
+                    Contact Me
+                </a>
+
+                <a class="btn btn-secondary" href="https://wa.me/923485041390" target="_blank" rel="noopener noreferrer">
+                    WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<ResumeSection />

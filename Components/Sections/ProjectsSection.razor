@@ -1,0 +1,16 @@
+<section id="projects" class="section-pad section-muted">
+    <div class="container">
+        <SectionHeader Eyebrow="Projects" Title="Featured company projects and engineering case studies." Description="The following projects are presented as professional case studies. Source code and internal URLs are private because they are company projects." />
+
+        <div class="project-grid">
+            @foreach (var project in Projects)
+            {
+                <ProjectCard Project="project" />
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter] public IReadOnlyList<ProjectItem> Projects { get; set; } = Array.Empty<ProjectItem>();
+}

@@ -1,0 +1,16 @@
+<section id="skills" class="section-pad section-muted">
+    <div class="container">
+        <SectionHeader Eyebrow="Skills" Title="Technical toolkit for .NET enterprise development." Description="A balanced mix of backend engineering, frontend implementation, database development, DevOps workflow, and architectural practices." />
+
+        <div class="skills-grid">
+            @foreach (var category in SkillCategories)
+            {
+                <SkillCategoryCard Category="category" />
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter] public IReadOnlyList<SkillCategory> SkillCategories { get; set; } = Array.Empty<SkillCategory>();
+}

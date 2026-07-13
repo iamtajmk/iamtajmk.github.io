@@ -1,0 +1,17 @@
+@page "/"
+@inject PortfolioDataService Data
+
+<PageTitle>Taj Muhammad | .NET Developer</PageTitle>
+
+<HeroSection SocialLinks="Data.SocialLinks" />
+<AboutSection />
+<SkillsSection SkillCategories="Data.SkillCategories" />
+<ExperienceSection Experiences="Data.Experiences" />
+<ProjectsSection Projects="Data.Projects" />
+<CertificatesSection Certificates="Data.Certificates" />
+<ResumeSection />
+<GallerySection GalleryItems="Data.GalleryItems" />
+<GitHubStatsSection UserName="@Data.GitHubUserName" />
+<TestimonialsSection Testimonials="Data.Testimonials" />
+<BlogSection Posts="Data.BlogPosts" />
+<ContactSection />

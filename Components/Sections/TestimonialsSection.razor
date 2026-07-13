@@ -1,0 +1,16 @@
+<section id="testimonials" class="section-pad">
+    <div class="container">
+        <SectionHeader Eyebrow="Testimonials" Title="Professional feedback placeholders." Description="Add only real testimonials from managers, teammates, or clients after receiving permission." />
+
+        <div class="testimonial-grid">
+            @foreach (var testimonial in Testimonials)
+            {
+                <TestimonialCard Item="testimonial" />
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter] public IReadOnlyList<TestimonialItem> Testimonials { get; set; } = Array.Empty<TestimonialItem>();
+}

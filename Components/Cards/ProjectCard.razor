@@ -1,0 +1,35 @@
+<article class="project-card reveal-on-scroll">
+    <div class="project-image-wrap">
+        <img src="@Project.ImagePath" alt="@Project.Title preview" loading="lazy" />
+        <span class="project-type">@Project.Type</span>
+    </div>
+
+    <div class="project-body">
+        <h3>@Project.Title</h3>
+        <p>@Project.Description</p>
+
+        <div class="tech-list" aria-label="Technologies">
+            @foreach (var tech in Project.Technologies)
+            {
+                <TechBadge Text="@tech" />
+            }
+        </div>
+
+        <ul class="feature-list">
+            @foreach (var feature in Project.Features)
+            {
+                <li>@feature</li>
+            }
+        </ul>
+
+        <div class="project-actions">
+            <a class="btn btn-soft @(Project.GitHubUrl == "#" ? "disabled" : string.Empty)" href="@Project.GitHubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn-soft @(Project.LiveDemoUrl == "#" ? "disabled" : string.Empty)" href="@Project.LiveDemoUrl" target="_blank" rel="noopener noreferrer">Live Demo</a>
+            <a class="btn btn-outline-glass @(Project.CaseStudyUrl == "#" ? "disabled" : string.Empty)" href="@Project.CaseStudyUrl">Case Study</a>
+        </div>
+    </div>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public ProjectItem Project { get; set; } = default!;
+}

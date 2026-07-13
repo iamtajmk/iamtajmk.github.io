@@ -1,0 +1,14 @@
+@page "/certificates"
+@inject PortfolioDataService Data
+
+<PageTitle>Certificates | Taj Muhammad</PageTitle>
+
+<div class="page-hero compact">
+    <div class="container">
+        <p class="section-eyebrow">Certificates</p>
+        <h1>Certificates</h1>
+        <p>Prepared section for verified certificates and learning milestones.</p>
+    </div>
+</div>
+
+<CertificatesSection Certificates="Data.Certificates" />

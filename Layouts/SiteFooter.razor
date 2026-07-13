@@ -1,0 +1,31 @@
+@inject PortfolioDataService Data
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <a class="footer-brand" href="">
+                    <span class="brand-icon">TM</span>
+                    <span>
+                        <strong>@Data.Name</strong>
+                        <small>Building reliable .NET business applications.</small>
+                    </span>
+                </a>
+            </div>
+
+            <div class="footer-links">
+                <a href="projects">Projects</a>
+                <a href="skills">Skills</a>
+                <a href="resume">Resume</a>
+                <a href="contact">Contact</a>
+            </div>
+
+            <SocialLinks Links="Data.SocialLinks.Where(x => x.IsPrimary).ToList()" Compact="true" />
+        </div>
+
+        <div class="footer-bottom">
+            <span>© <span data-current-year>2026</span> @Data.Name. All rights reserved.</span>
+            <span>Static Blazor WebAssembly portfolio for GitHub Pages.</span>
+        </div>
+    </div>
+</footer>

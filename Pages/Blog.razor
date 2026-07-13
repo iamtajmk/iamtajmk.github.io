@@ -1,0 +1,14 @@
+@page "/blog"
+@inject PortfolioDataService Data
+
+<PageTitle>Blog | Taj Muhammad</PageTitle>
+
+<div class="page-hero compact">
+    <div class="container">
+        <p class="section-eyebrow">Blog</p>
+        <h1>Technical Blog</h1>
+        <p>Static placeholders for future .NET, SQL, Blazor, and architecture articles.</p>
+    </div>
+</div>
+
+<BlogSection Posts="Data.BlogPosts" />

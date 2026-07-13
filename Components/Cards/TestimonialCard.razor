@@ -1,0 +1,15 @@
+<article class="testimonial-card reveal-on-scroll">
+    <div class="quote-mark">“</div>
+    <p>@Item.Quote</p>
+    <div class="testimonial-author">
+        <img src="@Item.AvatarPath" alt="@Item.Name avatar" loading="lazy" />
+        <div>
+            <strong>@Item.Name</strong>
+            <span>@Item.Role</span>
+        </div>
+    </div>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public TestimonialItem Item { get; set; } = default!;
+}

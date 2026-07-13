@@ -1,0 +1,48 @@
+<section id="experience" class="section-pad">
+    <div class="container">
+        <SectionHeader Eyebrow="Experience" Title="Production-focused experience across HRMS and business systems." Description="Experience with module development, SQL optimization, REST APIs, CI/CD workflows, legacy application support, and enterprise delivery." />
+
+        <div class="timeline">
+            @foreach (var item in Experiences)
+            {
+                <article class="timeline-item reveal-on-scroll">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content glass-panel">
+                        <div class="timeline-head">
+                            <div>
+                                <h3>@item.Role</h3>
+                                <p>
+                                    <a href="http://fbm-solutions.com/"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="company-link">
+                                        @item.Company
+                                    </a>
+                                    <span> · @item.Location</span>
+                                </p>
+                            </div>
+                            <span>@item.Period</span>
+                        </div>
+                        <p>@item.Summary</p>
+                        <ul>
+                            @foreach (var highlight in item.Highlights)
+                            {
+                                <li>@highlight</li>
+                            }
+                        </ul>
+                        <div class="tech-list">
+                            @foreach (var tech in item.Technologies)
+                            {
+                                <TechBadge Text="@tech" />
+                            }
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter] public IReadOnlyList<ExperienceItem> Experiences { get; set; } = Array.Empty<ExperienceItem>();
+}

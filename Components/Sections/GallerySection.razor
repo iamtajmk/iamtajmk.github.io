@@ -1,0 +1,22 @@
+<section id="gallery" class="section-pad">
+    <div class="container">
+        <SectionHeader Eyebrow="Gallery" Title="A visual snapshot of engineering workflow." Description="Use this section for workspace images, product screenshots, architecture visuals, or public portfolio graphics." />
+
+        <div class="gallery-grid">
+            @foreach (var item in GalleryItems)
+            {
+                <figure class="gallery-card reveal-on-scroll">
+                    <img src="@item.ImagePath" alt="@item.Title" loading="lazy" />
+                    <figcaption>
+                        <strong>@item.Title</strong>
+                        <span>@item.Caption</span>
+                    </figcaption>
+                </figure>
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter] public IReadOnlyList<GalleryItem> GalleryItems { get; set; } = Array.Empty<GalleryItem>();
+}

@@ -1,0 +1,16 @@
+<section id="certificates" class="section-pad">
+    <div class="container">
+        <SectionHeader Eyebrow="Certificates" Title="Credentials and learning milestones." Description="This section is prepared for verified certificates. Replace placeholder cards when you add completed certifications." />
+
+        <div class="certificate-grid">
+            @foreach (var certificate in Certificates)
+            {
+                <CertificateCard Certificate="certificate" />
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter] public IReadOnlyList<CertificateItem> Certificates { get; set; } = Array.Empty<CertificateItem>();
+}

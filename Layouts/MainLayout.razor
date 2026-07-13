@@ -1,0 +1,56 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+@inject PortfolioDataService Data
+
+<div class="site-shell">
+    <NavMenu />
+    <main class="site-main">
+        @Body
+    </main>
+    <SiteFooter />
+    <button class="scroll-top" type="button" aria-label="Scroll to top" data-scroll-top>
+        <span>↑</span>
+    </button>
+</div>
+@code {
+    protected override void OnInitialized()
+    {
+        Navigation.LocationChanged += OnLocationChanged;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await InitializePageScriptsAsync();
+        }
+    }
+
+    private async void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        await InvokeAsync(async () =>
+        {
+            await Task.Delay(120);
+            await InitializePageScriptsAsync();
+        });
+    }
+
+    private async Task InitializePageScriptsAsync()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("portfolioApp.initialize");
+        }
+        catch
+        {
+            // Prevent JS initialization errors from breaking navigation.
+        }
+    }
+
+    public void Dispose()
+    {
+        Navigation.LocationChanged -= OnLocationChanged;
+    }
+}
