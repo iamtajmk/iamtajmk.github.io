@@ -1,6 +1,10 @@
 <article class="project-card reveal-on-scroll">
     <div class="project-image-wrap">
-        <img src="@Project.ImagePath" alt="@Project.Title preview" loading="lazy" />
+        <ClickableImage Src="@Project.ImagePath"
+                        Alt="@Project.Title"
+                        CssClass="project-image"
+                        WrapperClass="clickable-image project-image-button"
+                        HintText="View full project image" />
         <span class="project-type">@Project.Type</span>
     </div>
 
@@ -23,13 +27,31 @@
         </ul>
 
         <div class="project-actions">
-            <a class="btn btn-soft @(Project.GitHubUrl == "#" ? "disabled" : string.Empty)" href="@Project.GitHubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a class="btn btn-soft @(Project.LiveDemoUrl == "#" ? "disabled" : string.Empty)" href="@Project.LiveDemoUrl" target="_blank" rel="noopener noreferrer">Live Demo</a>
-            <a class="btn btn-outline-glass @(Project.CaseStudyUrl == "#" ? "disabled" : string.Empty)" href="@Project.CaseStudyUrl">Case Study</a>
+            <a class="btn btn-outline-glass disabled-link"
+               href="#"
+               title="Source code is private"
+               @onclick:preventDefault="true">
+                🔒 GitHub
+            </a>
+
+            <a class="btn btn-outline-glass disabled-link"
+               href="#"
+               title="Live demo is not publicly available"
+               @onclick:preventDefault="true">
+                ⛔ Live Demo
+            </a>
+
+            <a class="btn btn-outline-glass disabled-link"
+               href="#"
+               title="Case study contains private company information"
+               @onclick:preventDefault="true">
+                🔐 Case Study
+            </a>
         </div>
     </div>
 </article>
 
 @code {
     [Parameter, EditorRequired] public ProjectItem Project { get; set; } = default!;
-}
+    }
+

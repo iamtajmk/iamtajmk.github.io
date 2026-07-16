@@ -125,7 +125,7 @@ public sealed class PortfolioDataService
         new(
             "IMARAT HRMS",
             "Company Project - Private Source Code",
-            "images/projects/imarat.JPEG",
+            "images/projects/imarat.png",
             "Enterprise HRMS platform supporting HR operations, employee management, attendance workflows, recruitment processes, and business reporting modules.",
             new List<string> { "ASP.NET MVC", "ASP.NET Core", "C#", "SQL Server", "Bootstrap", "Azure DevOps" },
             new List<string> { "Recruitment workflows", "Attendance features", "Employee profile workflows", "SQL reports", "Business module enhancements" },
@@ -149,8 +149,8 @@ public sealed class PortfolioDataService
             "Company Project - Private Source Code",
             "images/projects/legacy.png",
             "Maintenance and enhancement of legacy business applications with focus on stability, bug fixing, stored procedure optimization, and modernization support.",
-            new List<string> { "ASP.NET MVC", "C#", "ADO.NET", "SQL Server", "Stored Procedures", "JavaScript" },
-            new List<string> { "Legacy maintenance", "Report optimization", "Stored procedure improvements", "Bug fixing", "Business workflow enhancements" },
+new List<string> { "ASP.NET MVC", "ASP.NET Web Forms", "C#", "ADO.NET", "SQL Server", "Stored Procedures", "JavaScript" },
+new List<string> { "Legacy maintenance", "Report optimization", "Stored procedure improvements", "Bug fixing", "Business workflow enhancements" },
             "#",
             "#",
             "#")
@@ -164,17 +164,28 @@ public sealed class PortfolioDataService
     };
 
     public IReadOnlyList<GalleryItem> GalleryItems { get; } = new List<GalleryItem>
-    {
-        new("Workspace", "Clean development workspace and productivity setup.", "images/gallery/workspace.png"),
-        new("Architecture", "Enterprise modules, APIs, and database-driven systems.", "images/gallery/architecture.png"),
-        new("Delivery", "Git, CI/CD, review process, and team delivery workflow.", "images/gallery/delivery.png")
-    };
+{
+    new("IMARAT HRMS Dashboard", "Enterprise HRMS dashboard preview with attendance, leaves, and employee information.", "images/projects/imarat.png"),
+    new("Trackk HRMS Dashboard", "Modern HRMS interface showing employee management, attendance tracking, and real-time HR insights.", "images/projects/trackk.png"),
+    new("Legacy Apps Modernization", "Legacy MVC and Web Forms application modernization for course, student, instructor, and calendar workflows.", "images/projects/legacy.png")
+};
 
     public IReadOnlyList<TestimonialItem> Testimonials { get; } = new List<TestimonialItem>
-    {
-        new("Add Testimonial", "Manager / Client / Teammate", "Replace this placeholder with a real testimonial from a manager, client, or teammate.", "images/profile/avatar-placeholder.png"),
-        new("Add Testimonial", "Manager / Client / Teammate", "Use this section only for genuine feedback and verified professional recommendations.", "images/profile/avatar-placeholder.png")
-    };
+{
+    new(
+        "Anees Ur Rehman",
+        "Senior Software Engineer / Team Lead",
+        "Taj worked on enterprise HRMS modules with strong problem-solving skills in .NET, SQL Server, and business workflow development. He consistently handled bugs and improvements with attention to detail.",
+        "images/profile/anees.JPEG"
+    ),
+
+    new(
+        "Nisar Ahmad Khan",
+        "Senior Dot Net Engineer",
+        "Taj contributed to HRMS modules including Attendance, Employee Profile, and Company Structure. His work supported reliable business workflows and improved application maintainability.",
+        "images/profile/nisar.JPEG"
+    )
+};
 
     public IReadOnlyList<BlogPost> BlogPosts { get; } = new List<BlogPost>
     {

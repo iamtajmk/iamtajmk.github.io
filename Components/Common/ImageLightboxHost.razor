@@ -1,0 +1,35 @@
+@implements IDisposable
+@inject ImagePreviewService ImagePreview
+
+@if (ImagePreview.IsOpen)
+{
+    <div class="image-lightbox" @onclick="ImagePreview.Close">
+        <button class="image-lightbox-close"
+                type="button"
+                @onclick="ImagePreview.Close"
+                @onclick:stopPropagation="true">
+            ×
+        </button>
+
+        <div class="image-lightbox-content" @onclick:stopPropagation="true">
+            <img src="@ImagePreview.ImageUrl" alt="@ImagePreview.ImageAlt" />
+        </div>
+    </div>
+}
+
+@code {
+    protected override void OnInitialized()
+    {
+        ImagePreview.OnChange += HandleChange;
+    }
+
+    private void HandleChange()
+    {
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        ImagePreview.OnChange -= HandleChange;
+    }
+}

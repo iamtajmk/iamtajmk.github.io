@@ -2,7 +2,12 @@
     <div class="quote-mark">“</div>
     <p>@Item.Quote</p>
     <div class="testimonial-author">
-        <img src="@Item.AvatarPath" alt="@Item.Name avatar" loading="lazy" />
+        <ClickableImage
+    Src="@Item.AvatarPath"
+    Alt="@Item.Name"
+    CssClass="testimonial-avatar"
+    WrapperClass="clickable-image clickable-avatar"
+    ShowHint="false" />
         <div>
             <strong>@Item.Name</strong>
             <span>@Item.Role</span>

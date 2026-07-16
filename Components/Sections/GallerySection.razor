@@ -6,7 +6,11 @@
             @foreach (var item in GalleryItems)
             {
                 <figure class="gallery-card reveal-on-scroll">
-                    <img src="@item.ImagePath" alt="@item.Title" loading="lazy" />
+                    <ClickableImage Src="@item.ImagePath"
+                                    Alt="@item.Title"
+                                    CssClass="gallery-image"
+                                    WrapperClass="clickable-image gallery-image-button"
+                                    HintText="View full image" />
                     <figcaption>
                         <strong>@item.Title</strong>
                         <span>@item.Caption</span>
