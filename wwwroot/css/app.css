@@ -1863,3 +1863,9 @@ code {
         background: #14b8a6;
         color: #0f172a;
     }
+.form-privacy-note {
+    margin: -0.25rem 0 0.5rem;
+    color: #94a3b8;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}

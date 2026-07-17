@@ -1,10 +1,12 @@
 <article class="project-card reveal-on-scroll">
     <div class="project-image-wrap">
         <ClickableImage Src="@Project.ImagePath"
-                        Alt="@Project.Title"
+                        Alt="Portfolio project dashboard preview"
                         CssClass="project-image"
                         WrapperClass="clickable-image project-image-button"
-                        HintText="View full project image" />
+                        HintText="View full project image"
+                        AnalyticsType="project_image"
+                        AnalyticsName="@Project.Title" />
         <span class="project-type">@Project.Type</span>
     </div>
 

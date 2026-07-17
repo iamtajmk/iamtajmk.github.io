@@ -25,7 +25,7 @@
     {
         if (firstRender)
         {
-            await InitializePageScriptsAsync();
+            await RunPageScriptsAsync();
         }
     }
 
@@ -33,9 +33,16 @@
     {
         await InvokeAsync(async () =>
         {
-            await Task.Delay(120);
-            await InitializePageScriptsAsync();
+            await Task.Delay(150);
+            await RunPageScriptsAsync();
         });
+    }
+
+    private async Task RunPageScriptsAsync()
+    {
+        await InitializePageScriptsAsync();
+        await SetVisitorIdFieldAsync();
+        await TrackPageViewAsync();
     }
 
     private async Task InitializePageScriptsAsync()
@@ -46,7 +53,41 @@
         }
         catch
         {
-            // Prevent JS initialization errors from breaking navigation.
+            // Prevent JS errors from breaking page navigation.
+        }
+    }
+
+    private async Task SetVisitorIdFieldAsync()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("analyticsHelper.setVisitorIdField");
+        }
+        catch
+        {
+            // Ignore if analytics script is blocked or not loaded.
+        }
+    }
+
+    private async Task TrackPageViewAsync()
+    {
+        try
+        {
+            var relativePath = Navigation.ToBaseRelativePath(Navigation.Uri);
+
+            relativePath = string.IsNullOrWhiteSpace(relativePath)
+                ? "/"
+                : "/" + relativePath;
+
+            await JS.InvokeVoidAsync(
+                "analyticsHelper.trackPageView",
+                relativePath,
+                "Taj Muhammad Portfolio"
+            );
+        }
+        catch
+        {
+            // Analytics should not break the website.
         }
     }
 
@@ -55,3 +96,4 @@
         Navigation.LocationChanged -= OnLocationChanged;
     }
 }
+

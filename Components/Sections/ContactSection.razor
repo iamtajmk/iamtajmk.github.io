@@ -2,48 +2,102 @@
 
 <section id="contact" class="section-pad">
     <div class="container">
-        <SectionHeader Eyebrow="Contact" Title="Let's discuss .NET applications, business modules, or freelance work." Description="This portfolio is hosted on GitHub Pages, so the contact form is static. You can configure FormSubmit or EmailJS later without adding a backend." />
+        <SectionHeader Eyebrow="Contact"
+                       Title="Let's discuss .NET applications, business modules, or freelance work."
+                       Description="Have a project, role, or collaboration in mind? Send me a message and I will get back to you." />
 
         <div class="contact-grid">
             <div class="contact-card glass-panel reveal-on-scroll">
                 <h3>Contact Details</h3>
+
                 <ul class="contact-list">
-                    <li><strong>Email</strong><a href="mailto:@Data.Email">@Data.Email</a></li>
-                    <li><strong>WhatsApp</strong><a href="https://wa.me/@Data.PhoneWhatsApp" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a></li>
-                    <li><strong>Location</strong><span>@Data.Location</span></li>
-                    <li><strong>Availability</strong><span>Open to .NET roles, remote opportunities, and freelance work</span></li>
+                    <li>
+                        <strong>Email</strong>
+                        <a href="@($"mailto:{Data.Email}?subject=Portfolio Contact - .NET Developer")"
+                           onclick="window.analyticsHelper?.trackEvent('email_click', { source: 'contact_details' })">
+                            @Data.Email
+                        </a>
+                    </li>
+
+                    <li>
+                        <strong>WhatsApp</strong>
+                        <a href="@($"https://wa.me/{Data.PhoneWhatsApp}")"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           onclick="window.analyticsHelper?.trackEvent('whatsapp_click', { source: 'contact_details' })">
+                            Message on WhatsApp
+                        </a>
+                    </li>
+
+                    <li>
+                        <strong>Location</strong>
+                        <span>@Data.Location</span>
+                    </li>
+
+                    <li>
+                        <strong>Availability</strong>
+                        <span>Open to .NET roles, remote opportunities, and freelance work</span>
+                    </li>
                 </ul>
+
                 <SocialLinks Links="Data.SocialLinks" />
             </div>
-
-            <form class="contact-form glass-panel reveal-on-scroll delay-1" action="https://formsubmit.co/3119c9552adfb030fbd504f521d65c28" method="POST">
+            <form class="contact-form glass-panel reveal-on-scroll delay-1"
+                  action="https://formsubmit.co/3119c9552adfb030fbd504f521d65c28"
+                  method="POST"
+                  onsubmit="window.analyticsHelper?.setVisitorIdField(); window.analyticsHelper?.trackEvent('lead_form_submit', { source: 'contact_form' })">
+                <input type="hidden" name="visitor_id" />
                 <input type="hidden" name="_captcha" value="false" />
                 <input type="hidden" name="_subject" value="Portfolio Contact - Taj Muhammad" />
                 <input type="hidden" name="_template" value="table" />
 
                 <div class="form-note">
-                    <strong>Static form mode:</strong> This uses FormSubmit by default. You can replace the action with EmailJS or use the mailto button below.
+                    <strong>Contact form:</strong> Your details will only be used to respond to your message.
                 </div>
 
                 <label>
                     Name
-                    <input type="text" name="name" placeholder="Your name" required />
+                    <input type="text"
+                           name="name"
+                           placeholder="Your name"
+                           required />
                 </label>
 
                 <label>
                     Email
-                    <input type="email" name="email" placeholder="your@email.com" required />
+                    <input type="email"
+                           name="email"
+                           placeholder="your@email.com"
+                           required />
+                </label>
+
+                <label>
+                    Phone / WhatsApp
+                    <input type="tel"
+                           name="phone"
+                           placeholder="Your phone number or WhatsApp number" />
                 </label>
 
                 <label>
                     Message
-                    <textarea name="message" rows="6" placeholder="Tell me about your project or opportunity" required></textarea>
+                    <textarea name="message"
+                              rows="6"
+                              placeholder="Tell me about your project, role, or opportunity"
+                              required></textarea>
                 </label>
 
+                <p class="form-privacy-note">
+                    By submitting this form, you agree to share your contact details so I can reply to your message.
+                </p>
+
                 <div class="form-actions">
-                    <button class="btn btn-primary-glow" type="submit">Send Message</button>
+                    <button class="btn btn-primary-glow" type="submit">
+                        Send Message
+                    </button>
+
                     <a class="btn btn-outline-glass"
-                       href="mailto:@Data.Email?subject=Portfolio Contact - .NET Developer">
+                       href="@($"mailto:{Data.Email}?subject=Portfolio Contact - .NET Developer")"
+                       onclick="window.analyticsHelper?.trackEvent('email_instead_click', { source: 'contact_form' })">
                         Use Email Instead
                     </a>
                 </div>

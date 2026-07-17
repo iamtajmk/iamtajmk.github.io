@@ -19,16 +19,20 @@
             </p>
 
             <div class="resume-hero-actions">
-                <a class="btn btn-primary-glow" href="@Data.ResumePath" download>
-                    Download Resume PDF
+                <a class="btn btn-primary-glow"
+                   href="@Data.ResumePath" download
+                   onclick="window.analyticsHelper?.trackEvent('resume_download', { file_name: 'Taj-Muhammad-Resume.pdf', source: 'resume_section' })">
+                    Download Resume
                 </a>
 
                 <a class="btn btn-secondary" href="mailto:mktajmuhammad@gmail.com">
                     Contact Me
                 </a>
-
-                <a class="btn btn-secondary" href="https://wa.me/923485041390" target="_blank" rel="noopener noreferrer">
-                    WhatsApp
+                <a href="https://wa.me/923485041390"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   onclick="window.analyticsHelper?.trackEvent('whatsapp_click', { source: 'contact_details' })">
+                    Message on WhatsApp
                 </a>
             </div>
         </div>

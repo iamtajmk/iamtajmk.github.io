@@ -1,11 +1,12 @@
 @inject ImagePreviewService ImagePreview
+@inject IJSRuntime JS
 
 @if (!string.IsNullOrWhiteSpace(Src))
 {
     <button type="button"
             class="@WrapperClass"
             title="@Title"
-            @onclick="() => ImagePreview.Open(Src, Alt)">
+            @onclick="OpenImage">
         <img src="@Src"
              alt="@Alt"
              class="@CssClass"
@@ -27,4 +28,27 @@
     [Parameter] public string Loading { get; set; } = "lazy";
     [Parameter] public bool ShowHint { get; set; } = true;
     [Parameter] public string HintText { get; set; } = "Click to view";
+
+    [Parameter] public string AnalyticsType { get; set; } = "image";
+    [Parameter] public string AnalyticsName { get; set; } = "Portfolio image";
+
+    private async Task OpenImage()
+    {
+        ImagePreview.Open(Src, Alt);
+
+        try
+        {
+            await JS.InvokeVoidAsync("analyticsHelper.trackEvent", "image_preview_open", new
+            {
+                image_type = AnalyticsType,
+                image_name = AnalyticsName,
+                image_alt = Alt,
+                source = "portfolio"
+            });
+        }
+        catch
+        {
+            // Ignore analytics errors so popup still opens.
+        }
+    }
 }
