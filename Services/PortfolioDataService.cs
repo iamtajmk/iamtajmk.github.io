@@ -188,9 +188,29 @@ new List<string> { "Legacy maintenance", "Report optimization", "Stored procedur
 };
 
     public IReadOnlyList<BlogPost> BlogPosts { get; } = new List<BlogPost>
-    {
-        new("Designing Maintainable .NET Business Modules", ".NET Architecture", "A future article about structuring enterprise modules, services, and database access cleanly.", "5 min read", "#"),
-        new("SQL Stored Procedure Optimization Notes", "Database", "A future article about improving report performance and keeping database logic maintainable.", "4 min read", "#"),
-        new("Blazor Components for Business Applications", "Blazor", "A future article about reusable Razor components for clean enterprise user interfaces.", "6 min read", "#")
-    };
+{
+    new(
+        "Designing Maintainable .NET Business Modules",
+        ".NET Architecture",
+        "Practical notes on structuring enterprise modules, services, and database access cleanly.",
+        "5 min read",
+        "/articles/maintainable-dotnet-business-modules"
+    ),
+
+    new(
+        "SQL Stored Procedure Optimization Notes",
+        "Database",
+        "Practical SQL Server notes for improving stored procedure performance and maintainability.",
+        "4 min read",
+        "/articles/sql-stored-procedure-optimization-notes"
+    ),
+
+    new(
+        "Blazor Components for Business Applications",
+        "Blazor",
+        "A practical guide to creating reusable Razor components for enterprise business applications.",
+        "6 min read",
+        "/articles/blazor-components-for-business-applications"
+    )
+};
 }

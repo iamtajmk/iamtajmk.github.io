@@ -42,10 +42,11 @@
 
                 <SocialLinks Links="Data.SocialLinks" />
             </div>
-            <form class="contact-form glass-panel reveal-on-scroll delay-1"
-                  action="https://formsubmit.co/3119c9552adfb030fbd504f521d65c28"
-                  method="POST"
-                  onsubmit="window.analyticsHelper?.setVisitorIdField(); window.analyticsHelper?.trackEvent('lead_form_submit', { source: 'contact_form' })">
+           <form id="portfolioContactForm"
+      class="contact-form glass-panel reveal-on-scroll delay-1"
+      action="https://formsubmit.co/ajax/3119c9552adfb030fbd504f521d65c28"
+      method="POST"
+      onsubmit="return window.contactFormHelper.submit(event);">
                 <input type="hidden" name="visitor_id" />
                 <input type="hidden" name="_captcha" value="false" />
                 <input type="hidden" name="_subject" value="Portfolio Contact - Taj Muhammad" />
@@ -101,6 +102,7 @@
                         Use Email Instead
                     </a>
                 </div>
+                <p id="contactFormStatus" class="contact-form-status"></p>
             </form>
         </div>
     </div>
