@@ -5,10 +5,12 @@
                        Description="Most of my professional work is in private company repositories, so public GitHub statistics may not fully reflect my real .NET development experience." />
 
         <div class="github-profile-grid reveal-on-scroll">
-            <a class="github-profile-card"
-               href="@($"https://github.com/{UserName}")"
+       
+            <a href="@($"https://github.com/{UserName}")"
                target="_blank"
-               rel="noopener noreferrer">
+               rel="noopener noreferrer"
+               onclick="window.analyticsHelper?.trackEvent('social_link_click', { platform: 'GitHub', source: 'social_links' })">
+                GitHub
                 <span class="github-card-label">GitHub Profile</span>
                 <h3>@($"github.com/{UserName}")</h3>
                 <p>
@@ -19,7 +21,8 @@
             <a class="github-profile-card"
                href="@($"https://{UserName}.github.io")"
                target="_blank"
-               rel="noopener noreferrer">
+               rel="noopener noreferrer"
+               onclick="window.analyticsHelper?.trackEvent('social_link_click', { platform: 'GitHub', source: 'social_links' })">
                 <span class="github-card-label">Portfolio Website</span>
                 <h3>@($"{UserName}.github.io")</h3>
                 <p>

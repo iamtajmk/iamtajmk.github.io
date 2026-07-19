@@ -1863,3 +1863,33 @@ code {
         background: #14b8a6;
         color: #0f172a;
     }
+.form-privacy-note {
+    margin: -0.25rem 0 0.5rem;
+    color: #94a3b8;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.contact-form-status {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+    .contact-form-status.sending {
+        color: #94a3b8;
+    }
+
+    .contact-form-status.success {
+        color: #14b8a6;
+    }
+
+    .contact-form-status.error {
+        color: #f9735b;
+    }
+
+.contact-form button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}

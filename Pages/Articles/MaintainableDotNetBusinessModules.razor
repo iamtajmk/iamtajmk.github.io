@@ -1,0 +1,68 @@
+@page "/articles/maintainable-dotnet-business-modules"
+
+<PageTitle>Designing Maintainable .NET Business Modules | Taj Muhammad</PageTitle>
+
+<section class="section-pad article-page">
+    <div class="container article-container">
+        <a href="/#articles" class="article-back">← Back to articles</a>
+
+        <span class="article-tag">.NET Architecture</span>
+
+        <h1>Designing Maintainable .NET Business Modules</h1>
+
+        <p class="article-lead">
+            Business applications grow quickly. What starts as a simple form can become a large module with validation,
+            database operations, permissions, reports, workflows, and integration points. If the structure is not clean,
+            even small changes become risky.
+        </p>
+
+        <h2>Why maintainability matters</h2>
+
+        <p>
+            In enterprise systems, requirements change frequently. HR, payroll, attendance, recruitment, finance, and
+            reporting modules often need updates after deployment. A maintainable .NET module allows developers to add
+            new features without breaking existing functionality.
+        </p>
+
+        <h2>Keep responsibilities separated</h2>
+
+        <p>
+            A common mistake is putting too much logic inside controllers, Razor components, or UI event handlers.
+            A better approach is to separate responsibilities into clear layers.
+        </p>
+
+        <ul>
+            <li><strong>UI layer:</strong> Handles user interaction and displays data.</li>
+            <li><strong>Service layer:</strong> Contains business rules and workflow logic.</li>
+            <li><strong>Repository/data layer:</strong> Handles database operations.</li>
+            <li><strong>DTO/ViewModel layer:</strong> Transfers only the required data.</li>
+        </ul>
+
+        <h2>Use clear service methods</h2>
+
+        <p>
+            Service methods should describe business actions clearly. Instead of writing generic methods everywhere,
+            use meaningful names that explain the operation.
+        </p>
+
+        <pre><code>Task&lt;EmployeeProfileDto&gt; GetEmployeeProfileAsync(int employeeId);
+Task&lt;bool&gt; ApproveLeaveRequestAsync(int requestId, int approvedBy);
+Task&lt;PayrollSummaryDto&gt; GeneratePayrollSummaryAsync(int month, int year);</code></pre>
+
+        <h2>Design for change</h2>
+
+        <p>
+            A good module is not only designed for the current requirement. It should also be easy to extend later.
+            For example, a leave module may later need approval levels, notifications, audit history, or role-based
+            visibility. Keeping the code modular makes these changes easier.
+        </p>
+
+        <h2>Conclusion</h2>
+
+        <p>
+            Maintainable .NET modules are built with clear separation, meaningful services, reusable models, and clean
+            database access. This approach reduces bugs, improves readability, and makes enterprise applications easier
+            to support over time.
+        </p>
+    </div>
+</section>
