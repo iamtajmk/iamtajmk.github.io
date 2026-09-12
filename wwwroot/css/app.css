@@ -1893,3 +1893,20 @@ code {
     opacity: 0.65;
     cursor: not-allowed;
 }
+@media (max-width: 768px) {
+    .hero-grid {
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Move the profile side panel to the top */
+    .hero-panel {
+        order: -1;
+        margin-bottom: 2rem; /* Optional: adds spacing below the image card */
+    }
+
+    /* Keeps the text content below the panel */
+    .hero-content {
+        order: 1;
+    }
+}

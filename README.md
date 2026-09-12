@@ -81,8 +81,8 @@ Replace these files with your real assets:
 wwwroot/images/profile/avatar-placeholder.png
 wwwroot/images/profile/og-image.png
 wwwroot/images/projects/hrms.png
-wwwroot/images/projects/trackk.png
-wwwroot/images/projects/legacy.png
+wwwroot/images/projects/trackk.jpg
+wwwroot/images/projects/legacy.jpg
 wwwroot/images/certificates/certificate-1.png
 wwwroot/images/certificates/certificate-2.png
 wwwroot/images/certificates/certificate-3.png

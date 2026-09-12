@@ -125,7 +125,7 @@ public sealed class PortfolioDataService
         new(
             "IMARAT HRMS",
             "Company Project - Private Source Code",
-            "images/projects/imarat.png",
+            "images/projects/imarat.jpg",
             "Enterprise HRMS platform supporting HR operations, employee management, attendance workflows, recruitment processes, and business reporting modules.",
             new List<string> { "ASP.NET MVC", "ASP.NET Core", "C#", "SQL Server", "Bootstrap", "Azure DevOps" },
             new List<string> { "Recruitment workflows", "Attendance features", "Employee profile workflows", "SQL reports", "Business module enhancements" },
@@ -136,7 +136,7 @@ public sealed class PortfolioDataService
         new(
             "Trackk HRMIS",
             "Company Project - Private Source Code",
-            "images/projects/trackk.png",
+            "images/projects/trackk.jpg",
             "HRMIS solution focused on automating HR operations, managing workforce data, and streamlining attendance, employee profile, and company structure processes.",
             new List<string> { "ASP.NET Core", "Blazor", "C#", "SQL Server", "SignalR", "REST APIs" },
             new List<string> { "Attendance module", "Employee profile module", "Company structure module", "Real-time interactions", "Business workflow support" },
@@ -147,7 +147,7 @@ public sealed class PortfolioDataService
         new(
             "USA Legacy Applications",
             "Company Project - Private Source Code",
-            "images/projects/legacy.png",
+            "images/projects/legacy.jpg",
             "Maintenance and enhancement of legacy business applications with focus on stability, bug fixing, stored procedure optimization, and modernization support.",
 new List<string> { "ASP.NET MVC", "ASP.NET Web Forms", "C#", "ADO.NET", "SQL Server", "Stored Procedures", "JavaScript" },
 new List<string> { "Legacy maintenance", "Report optimization", "Stored procedure improvements", "Bug fixing", "Business workflow enhancements" },
@@ -165,9 +165,9 @@ new List<string> { "Legacy maintenance", "Report optimization", "Stored procedur
 
     public IReadOnlyList<GalleryItem> GalleryItems { get; } = new List<GalleryItem>
 {
-    new("IMARAT HRMS Dashboard", "Enterprise HRMS dashboard preview with attendance, leaves, and employee information.", "images/projects/imarat.png"),
-    new("Trackk HRMS Dashboard", "Modern HRMS interface showing employee management, attendance tracking, and real-time HR insights.", "images/projects/trackk.png"),
-    new("Legacy Apps Modernization", "Legacy MVC and Web Forms application modernization for course, student, instructor, and calendar workflows.", "images/projects/legacy.png")
+    new("IMARAT HRMS Dashboard", "Enterprise HRMS dashboard preview with attendance, leaves, and employee information.", "images/projects/imarat.jpg"),
+    new("Trackk HRMS Dashboard", "Modern HRMS interface showing employee management, attendance tracking, and real-time HR insights.", "images/projects/trackk.jpg"),
+    new("Legacy Apps Modernization", "Legacy MVC and Web Forms application modernization for course, student, instructor, and calendar workflows.", "images/projects/legacy.jpg")
 };
 
     public IReadOnlyList<TestimonialItem> Testimonials { get; } = new List<TestimonialItem>
@@ -183,7 +183,7 @@ new List<string> { "Legacy maintenance", "Report optimization", "Stored procedur
         "Nisar Ahmad Khan",
         "Senior Dot Net Engineer",
         "Taj contributed to HRMS modules including Attendance, Employee Profile, and Company Structure. His work supported reliable business workflows and improved application maintainability.",
-        "images/profile/nisar.JPEG"
+        "images/profile/nisar.jpg"
     )
 };
 
